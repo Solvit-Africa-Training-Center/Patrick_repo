@@ -1,0 +1,38 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    <h2>Your Claims</h2>
+
+    <h4>Sent Messages</h4>
+    <ul>
+        {% for message in sent_messages %}
+            <li>
+                Sent on <strong>{{ message.timestamp }}</strong>
+                <br>
+                {{ message.body }}
+                <br>
+                {% if message.replied %}
+                    <em>Replied</em>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h4>Received Replies</h4>
+    <ul>
+        {% for message in received_messages %}
+            <li>
+                Sent on <strong>{{ message.timestamp }}</strong>
+                <br>
+                {{ message.body }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="{% url 'profile' %}">Back to Profile</a>
+{% endblock %}
+
+
+
+
